@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reel Motion · Style library</title>
+<style>
+@font-face{font-family:Mont;src:url(../assets/Montserrat.ttf)}*{box-sizing:border-box}body{margin:0;background:#f6f5f1;color:#201f1b;font:15px/1.5 Mont,Arial,sans-serif}main{width:min(1200px,92%);margin:auto;padding:32px 0 54px}
+header,.bar,.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header{padding-bottom:16px;border-bottom:1px solid #c9c7bf}
+strong{font-size:20px;letter-spacing:-1px}small,.tag{font:600 11px/1.45 Mont,Arial;letter-spacing:1.2px;text-transform:uppercase}
+.logo{display:inline-block;width:36px;height:18px;margin-right:10px;vertical-align:-2px;transform:skew(-18deg);background:repeating-linear-gradient(to right,#ed4b25 0px 9px,transparent 9px 13px)}
+h1{font-size:clamp(35px,4.1vw,58px);letter-spacing:-.064em;line-height:1.1;margin:32px 0 8px;font-weight:680}
+h2{font-size:25px;letter-spacing:-1px;margin:0}
+p{margin:0;color:#5d5c57}section{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(310px,1fr);gap:32px;margin-top:30px}
+#cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;align-items:start}
+article{min-width:0}video{cursor:pointer;width:100%;display:block;border-radius:12px;aspect-ratio:9/16;background:#171915}
+button,textarea{font:inherit;color:inherit}button{cursor:pointer;border:none;padding:0;background:transparent}button:focus-visible,textarea:focus-visible,video:focus-visible{outline:3px solid #5780d9;outline-offset:3px}
+.pick{display:block;text-align:left;width:100%;padding:14px 2px 10px;font-size:18px;font-weight:680;letter-spacing:-.7px}
+.pick:after{content:"";width:16px;height:16px;float:right;margin-top:4px;border:1.5px solid #93918c;border-radius:50%}
+.chosen .pick:after{background:#ed4b25;border-color:#ed4b25;box-shadow:inset 0 0 0 3px #f6f5f1}
+.chosen video{outline:3px solid #ed4b25;outline-offset:3px}
+article p{font-size:13px}article small{display:block;font-size:10px;color:#73716b;margin-top:10px}
+aside{background:white;border:1px solid #dfddd5;border-radius:16px;padding:24px;align-self:start}
+.tag{color:#ae3618}#motion{font-size:14px;min-height:56px;margin:8px 0 16px}
+label{display:block;font-weight:650;margin:0 0 7px}
+textarea{display:block;width:100%;min-height:97px;border:1px solid #cccac2;background:#faf9f6;border-radius:9px;padding:12px;resize:vertical;font-size:14px}
+#ideas{display:grid;gap:6px;margin:12px 0 20px}
+#ideas button{text-align:left;padding:6px 0;display:flex;gap:10px;font-size:13px;line-height:1.36}
+#ideas button:before{content:"↗";color:#c43818;font-weight:800}
+#ideas button:hover{color:#bd3512}
+#copy{color:white;font-weight:650;background:#21211e;width:100%;padding:13px;border-radius:10px}
+#copy:hover{background:#423f39}
+#msg{font-size:12px;margin:10px 0 0}#fallback{margin-top:10px}
+@media(max-width:930px){section{grid-template-columns:1fr}aside{max-width:100%}#motion{min-height:0}}
+@media(max-width:600px){#cards{gap:10px;grid-template-columns:repeat(3, minmax(168px,1fr));overflow:auto;padding:7px}header small{font-size:9px}.pick{font-size:16px}main{padding-top:18px}aside{padding:18px}}
+</style>
+<main>
+<header><strong><span class="logo"></span>Reel Motion</strong><small>Style library &nbsp; / &nbsp; 9 × 16</small></header>
+<h1>Choose a motion style</h1>
+<p>Compare the same story across styles. Choose a preset, then give it a new subject.</p>
+<section>
+<div id="cards"></div>
+<aside>
+<div class="bar"><h2 id="name"></h2><span class="tag" id="origin"></span></div>
+<p id="motion"></p>
+<label for="idea">Your idea</label>
+<textarea id="idea" placeholder="Describe a topic or leave blank for a new idea"></textarea>
+<div id="ideas"></div>
+<button id="copy">Copy request for Codex</button>
+<p id="msg" aria-live="polite">Paste the request into Codex to create your reel with the selected preset.</p>
+<textarea hidden readonly id="fallback" aria-label="Request for Codex" style="display:none"></textarea>
+</aside>
+</section></main>
+<script>
+const library={"editorial": {"name": "Editorial", "description": "White paper, italic lists and a spinning cutout.", "motion": "Spin in, zoom, then sweep diagonally between lists.", "best": "Try two contrasting ideas.", "ideas": ["Why a sketch and a blueprint solve different problems", "What changes when you read instead of skim", "Espresso versus pour-over"], "defaults": {}, "origin": "Reference 01", "blueprint": "STYLE.md", "layout": "editorial"}, "orbit": {"name": "Orbit", "description": "Midnight blue, mint type and moving orbital guides.", "motion": "Trace a dial, lift the subject, then scan between two stages.", "best": "Show a process in two stages.", "ideas": ["How light becomes a photograph", "From a sound wave to a digital sample", "How a seed becomes a sprout"], "defaults": {"accent": "#76F6D3", "weight": 640, "voice": "af_heart", "fx": 0.42, "pace": 1, "shadow": 0.14, "closeup": 0.98}, "origin": "Original design", "blueprint": "orbit.md", "layout": "orbit"}, "cutout": {"name": "Cutout", "description": "Warm paper, bold lettering and sticker collage.", "motion": "Snap into position, punch in, then swipe between poster layouts.", "best": "Try a playful before-and-after story.", "ideas": ["A plain sandwich gets a crunch upgrade", "Two ways to turn a scarf into an outfit", "A messy desk before and after a five-minute reset"], "defaults": {"accent": "#ff562e", "voice": "am_fenrir", "weight": 850, "fx": 0.65, "grid": 0.85, "shadow": 0.26, "pace": 1, "closeup": 1.03}, "origin": "Original design", "blueprint": "cutout.md", "layout": "cutout"}};
+const $=id=>document.getElementById(id);
+let chosen='editorial';
+const info=$('msg').textContent;
+function changed(){$('msg').textContent=info;$('fallback').style.display='none'}
+function choose(key){
+ chosen=key;const p=library[key];
+ document.querySelectorAll('article').forEach(a=>{
+   const on=a.id===key;
+   a.classList.toggle('chosen',on);a.querySelector('button').setAttribute('aria-pressed',on);
+   if(!on)a.querySelector('video').pause();
+ });
+ $('name').textContent=p.name;$('origin').textContent=p.origin;$('motion').textContent=p.motion+' '+p.best;
+ $('ideas').replaceChildren();
+ for(const idea of p.ideas){
+   const b=document.createElement('button');b.textContent=idea;
+   b.onclick=()=>{$('idea').value=idea;changed()};$('ideas').append(b);
+ }
+ changed();
+}
+for(const [key,p] of Object.entries(library)){
+ const item=document.createElement('article');item.id=key;
+ item.innerHTML='<video controls playsinline preload="metadata"></video><button class="pick"></button><p></p><small></small>';
+ const v=item.querySelector('video');v.src=key+'.mp4';v.poster=key+'.jpg';v.setAttribute('aria-label',p.name+' preview');
+ v.onplay=()=>choose(key);const b=item.querySelector('button');b.textContent=p.name;b.onclick=()=>choose(key);
+ item.querySelector('p').textContent=p.description;item.querySelector('small').textContent=p.origin;
+ $('cards').append(item)
+}
+$('idea').oninput=changed;
+$('copy').onclick=async()=>{
+ const input=$('idea').value.trim();
+ const content=input?'My topic is '+JSON.stringify(input)+'.':'Choose a fresh topic that suits this style.';
+ const prompt='Use $reel-motion with the '+library[chosen].name+' preset for this reel. '+content+' Create an original vertical video with new artwork, storytelling and local narration. Preserve the preset’s motion and pacing. Render and check the MP4.';
+ try{await navigator.clipboard.writeText(prompt);$('msg').textContent='Copied. Paste into Codex to create the reel.'}
+ catch(e){const f=$('fallback');f.hidden=false;f.style.display='block';f.value=prompt;f.select();$('msg').textContent='Copy the selected request below and paste it into Codex.'}
+}
+choose('editorial');
+</script></html>

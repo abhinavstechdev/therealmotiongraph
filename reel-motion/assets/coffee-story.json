@@ -1,0 +1,32 @@
+{
+  "idea": "Same beans, two ways to brew coffee",
+  "art": "coffee.png",
+  "headline": "Coffee",
+  "hook": "Same beans. Two different brews.",
+  "sections": [
+    "Espresso",
+    "Pour-over"
+  ],
+  "lists": [
+    [
+      "Pressure",
+      "Short shot",
+      "Rich crema"
+    ],
+    [
+      "Gravity",
+      "Slow drip",
+      "Clean finish"
+    ]
+  ],
+  "narration": [
+    "Same beans. Two different brews.",
+    "Espresso uses pressure for a short shot with rich crema.",
+    "With pour-over, gravity draws water through the grounds for a lighter, cleaner cup."
+  ],
+  "art_second": "pour-over.png",
+  "letter_slot": [
+    "c",
+    "ffee"
+  ]
+}

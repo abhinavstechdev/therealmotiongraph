@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+/work/
+/output/
+.speech-cache/
+*.sqlite3*
+*.onnx
+*.render.json
+*.voice.wav
+*.mix.wav
+*.part.mp4

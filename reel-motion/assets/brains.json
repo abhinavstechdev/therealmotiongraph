@@ -1,0 +1,45 @@
+{
+  "art": "brain.png",
+  "title": [
+    "our",
+    "br",
+    "ins"
+  ],
+  "subtitle": [
+    "operate",
+    "in",
+    "two",
+    "distinct",
+    "modes"
+  ],
+  "lists": [
+    [
+      "Fast",
+      "Automatic",
+      "Unconscious"
+    ],
+    [
+      "Slow",
+      "Conscious",
+      "Effortful"
+    ]
+  ],
+  "narration": [
+    "Our brains operate in two distinct modes.",
+    "System one, which is fast, automatic and unconscious.",
+    "And system two, which is deliberate and conscious, but requires significant effort."
+  ],
+  "style": {
+    "accent": "#ee1615",
+    "voice": "am_michael",
+    "weight": 650,
+    "serif_weight": 535,
+    "float": 1,
+    "shadow": 0.16,
+    "grid": 1,
+    "fx": 0.8,
+    "pace": 1,
+    "title_lift": 1,
+    "closeup": 1
+  }
+}

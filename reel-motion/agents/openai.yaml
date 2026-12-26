@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reel Motion"
+  short_description: "Turn reference styles into original narrated reels"
+  default_prompt: "Use $reel-motion to choose a motion preset and create a fresh reel on a different topic."
