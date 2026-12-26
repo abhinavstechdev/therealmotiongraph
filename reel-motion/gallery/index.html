@@ -32,11 +32,20 @@ textarea{display:block;width:100%;min-height:97px;border:1px solid #cccac2;backg
 #msg{font-size:12px;margin:10px 0 0}#fallback{margin-top:10px}
 @media(max-width:930px){section{grid-template-columns:1fr}aside{max-width:100%}#motion{min-height:0}}
 @media(max-width:600px){#cards{gap:10px;grid-template-columns:repeat(3, minmax(168px,1fr));overflow:auto;padding:7px}header small{font-size:9px}.pick{font-size:16px}main{padding-top:18px}aside{padding:18px}}
+main:has(#cards>article:only-child){max-width:824px}
+section:has(article:only-child){grid-template-columns:minmax(230px,305px) minmax(320px,1fr);gap:40px;align-items:start}
+#cards:has(>article:only-child){display:block;padding:0;overflow:visible}
+article:only-child :is(.pick,p,small){display:none}
+article:only-child video{outline:none}
+@media(max-width:680px){
+ section:has(article:only-child){grid-template-columns:1fr;gap:22px}
+ article:only-child{max-width:260px;margin:auto}
+}
 </style>
 <main>
 <header><strong><span class="logo"></span>Reel Motion</strong><small>Style library &nbsp; / &nbsp; 9 × 16</small></header>
-<h1>Choose a motion style</h1>
-<p>Compare the same story across styles. Choose a preset, then give it a new subject.</p>
+<h1>Create an Editorial reel</h1>
+<p>Watch the sample, then choose a new topic for your reel.</p>
 <section>
 <div id="cards"></div>
 <aside>
@@ -51,7 +60,7 @@ textarea{display:block;width:100%;min-height:97px;border:1px solid #cccac2;backg
 </aside>
 </section></main>
 <script>
-const library={"editorial": {"name": "Editorial", "description": "White paper, italic lists and a spinning cutout.", "motion": "Spin in, zoom, then sweep diagonally between lists.", "best": "Try two contrasting ideas.", "ideas": ["Why a sketch and a blueprint solve different problems", "What changes when you read instead of skim", "Espresso versus pour-over"], "defaults": {}, "origin": "Reference 01", "blueprint": "STYLE.md", "layout": "editorial"}, "orbit": {"name": "Orbit", "description": "Midnight blue, mint type and moving orbital guides.", "motion": "Trace a dial, lift the subject, then scan between two stages.", "best": "Show a process in two stages.", "ideas": ["How light becomes a photograph", "From a sound wave to a digital sample", "How a seed becomes a sprout"], "defaults": {"accent": "#76F6D3", "weight": 640, "voice": "af_heart", "fx": 0.42, "pace": 1, "shadow": 0.14, "closeup": 0.98}, "origin": "Original design", "blueprint": "orbit.md", "layout": "orbit"}, "cutout": {"name": "Cutout", "description": "Warm paper, bold lettering and sticker collage.", "motion": "Snap into position, punch in, then swipe between poster layouts.", "best": "Try a playful before-and-after story.", "ideas": ["A plain sandwich gets a crunch upgrade", "Two ways to turn a scarf into an outfit", "A messy desk before and after a five-minute reset"], "defaults": {"accent": "#ff562e", "voice": "am_fenrir", "weight": 850, "fx": 0.65, "grid": 0.85, "shadow": 0.26, "pace": 1, "closeup": 1.03}, "origin": "Original design", "blueprint": "cutout.md", "layout": "cutout"}};
+const library={"editorial": {"name": "Editorial", "description": "White paper, italic lists and a rotating illustration.", "motion": "Spin in, zoom, then sweep diagonally between lists.", "best": "Try two contrasting ideas.", "ideas": ["Why a sketch and a blueprint solve different problems", "What changes when you read instead of skim", "Espresso versus pour-over"], "defaults": {"fx": 0.58}, "origin": "Reference 01", "blueprint": "STYLE.md", "layout": "editorial"}};
 const $=id=>document.getElementById(id);
 let chosen='editorial';
 const info=$('msg').textContent;
@@ -86,6 +95,10 @@ $('copy').onclick=async()=>{
  const prompt='Use $reel-motion with the '+library[chosen].name+' preset for this reel. '+content+' Create an original vertical video with new artwork, storytelling and local narration. Preserve the preset’s motion and pacing. Render and check the MP4.';
  try{await navigator.clipboard.writeText(prompt);$('msg').textContent='Copied. Paste into Codex to create the reel.'}
  catch(e){const f=$('fallback');f.hidden=false;f.style.display='block';f.value=prompt;f.select();$('msg').textContent='Copy the selected request below and paste it into Codex.'}
+}
+if(Object.keys(library).length>1){
+ document.querySelector('h1').textContent='Choose a motion style';
+ document.querySelector('main>p').textContent='Preview a style, then give it a new subject.';
 }
 choose('editorial');
 </script></html>

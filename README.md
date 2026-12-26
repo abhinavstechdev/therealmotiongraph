@@ -1,12 +1,10 @@
 # Reel Motion
 
-Create vertical motion graphics with original artwork, offline narration and a choice of three animation presets. The Python renderer uses Pillow and OpenCV for composition, Kokoro for speech and FFmpeg for encoding.
+Create vertical motion graphics with original artwork, offline narration and the approved Editorial motion style. The Python renderer uses Pillow and OpenCV for composition, Kokoro for speech and FFmpeg for encoding.
 
-| [Editorial](reel-motion/gallery/editorial.mp4) | [Orbit](reel-motion/gallery/orbit.mp4) | [Cutout](reel-motion/gallery/cutout.mp4) |
-| --- | --- | --- |
-| ![Editorial](reel-motion/gallery/editorial.jpg) | ![Orbit](reel-motion/gallery/orbit.jpg) | ![Cutout](reel-motion/gallery/cutout.jpg) |
+[Watch the Editorial sample](reel-motion/gallery/editorial.mp4)
 
-Open `reel-motion/gallery/index.html` locally to play the previews and prepare a Codex request. The [skill](reel-motion/SKILL.md) explains how to turn a new reference into a distinct preset. [STYLE.md](STYLE.md) records the first reference's measured timing and fitted curves.
+Open `reel-motion/gallery/index.html` locally to preview the motion and prepare a Codex request. The [skill](reel-motion/SKILL.md) explains how to turn a new reference into a distinct preset. [STYLE.md](STYLE.md) records the first reference's measured timing and fitted curves.
 
 ## Render the coffee example
 
@@ -20,7 +18,7 @@ py -3.12 -m venv .venv
 .venv/Scripts/python reel-motion/scripts/render.py output/coffee.mp4 --job reel-motion/assets/coffee-story.json --preset editorial
 ```
 
-The model setup downloads the voice files once. Use `orbit` or `cutout` with a new output filename to try another direction. For a new subject, start with the [example job](reel-motion/assets/coffee-story.json) and supply original transparent PNGs.
+The model setup downloads the voice files once. Editorial is the only available preset. Review each proposed style on its own sample video before adding it to the library. For a new subject, start with the [example job](reel-motion/assets/coffee-story.json) and supply original transparent PNGs.
 
 ## Saved preferences
 

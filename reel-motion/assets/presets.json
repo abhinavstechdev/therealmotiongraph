@@ -1,7 +1,7 @@
 {
   "editorial": {
     "name": "Editorial",
-    "description": "White paper, italic lists and a spinning cutout.",
+    "description": "White paper, italic lists and a rotating illustration.",
     "motion": "Spin in, zoom, then sweep diagonally between lists.",
     "best": "Try two contrasting ideas.",
     "ideas": [
@@ -9,56 +9,11 @@
       "What changes when you read instead of skim",
       "Espresso versus pour-over"
     ],
-    "defaults": {},
+    "defaults": {
+      "fx": 0.58
+    },
     "origin": "Reference 01",
     "blueprint": "STYLE.md",
     "layout": "editorial"
-  },
-  "orbit": {
-    "name": "Orbit",
-    "description": "Midnight blue, mint type and moving orbital guides.",
-    "motion": "Trace a dial, lift the subject, then scan between two stages.",
-    "best": "Show a process in two stages.",
-    "ideas": [
-      "How light becomes a photograph",
-      "From a sound wave to a digital sample",
-      "How a seed becomes a sprout"
-    ],
-    "defaults": {
-      "accent": "#76F6D3",
-      "weight": 640,
-      "voice": "af_heart",
-      "fx": 0.42,
-      "pace": 1,
-      "shadow": 0.14,
-      "closeup": 0.98
-    },
-    "origin": "Original design",
-    "blueprint": "orbit.md",
-    "layout": "orbit"
-  },
-  "cutout": {
-    "name": "Cutout",
-    "description": "Warm paper, bold lettering and sticker collage.",
-    "motion": "Snap into position, punch in, then swipe between poster layouts.",
-    "best": "Try a playful before-and-after story.",
-    "ideas": [
-      "A plain sandwich gets a crunch upgrade",
-      "Two ways to turn a scarf into an outfit",
-      "A messy desk before and after a five-minute reset"
-    ],
-    "defaults": {
-      "accent": "#ff562e",
-      "voice": "am_fenrir",
-      "weight": 850,
-      "fx": 0.65,
-      "grid": 0.85,
-      "shadow": 0.26,
-      "pace": 1,
-      "closeup": 1.03
-    },
-    "origin": "Original design",
-    "blueprint": "cutout.md",
-    "layout": "cutout"
   }
 }

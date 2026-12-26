@@ -36,7 +36,8 @@ def preset_id(name):
 
 def selected():
     path=STATE/'selected.txt'
-    return preset_id(path.read_text('utf8').strip() if path.exists() else 'editorial')
+    saved=path.read_text('utf8').strip() if path.exists() else None
+    return saved if saved in CATALOG else 'editorial'
 
 def select(name):
     STATE.mkdir(exist_ok=True,parents=True)
@@ -137,4 +138,3 @@ if __name__=='__main__':
             print(json.dumps(r))
         print('Actions',db.execute('SELECT at,action,target FROM events ORDER BY id').fetchall())
     print(json.dumps({'preset':name,'active':current(db),'style':read(db)},indent=2))
-

@@ -1,9 +1,9 @@
 """Render a vertical comparison reel. All rasterization and speech run locally."""
 import argparse, json, subprocess
 from pathlib import Path
-from profiles import ASSETS, ROOT, CATALOG, selected, preset_id, validate, read, digest, connect, current, now
+from profiles import ROOT, CATALOG, selected, preset_id, validate, read, digest, connect, current, now
 from scene import Scene
-from designs import Editorial,Poster,validate_job
+from designs import Editorial,validate_job
 from sound import synth, FF
 
 def check(path, frames):
@@ -36,11 +36,6 @@ def main():
     db=connect(preset)
     num=current(db)
     legacy='title' in job and 'headline' not in job
-    if legacy and layout!='editorial':
-        if jobpath.resolve()!=(ASSETS/'brains.json').resolve():
-            raise ValueError('Add headline, idea, hook and sections to use this legacy job with another preset')
-        job.update(headline='Brains',hook='Two ways of thinking',idea='Two modes of thought',sections=['System one','System two'])
-        legacy=False
     if not legacy:validate_job(job)
     job['preset']=preset
     job.pop('style',None)
@@ -54,11 +49,9 @@ def main():
     frames=round(592/style['pace'])
     if args.also_source_audio and (frames!=592 or alt.exists() or not args.also_source_audio.is_file()):
         raise ValueError('Reference audio comparison requires a fresh name, the source file and original pace')
-    if layout=='editorial':
-        scene=(Scene if legacy else Editorial)(job,style,art,args.width)
-    else:
-        if layout not in ('orbit','cutout'):raise ValueError('No renderer for this layout')
-        scene=Poster(job,style,art,args.width,layout)
+    if layout!='editorial':
+        raise ValueError(f'No renderer for layout {layout!r}')
+    scene=(Scene if legacy else Editorial)(job,style,art,args.width)
     synth(job,style,dest,frames,dest.parent/'.speech-cache')
     tmp=dest.with_suffix('.part.mp4')
     cmd=[FF,'-hide_banner','-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24',
@@ -85,4 +78,3 @@ def main():
     print('Ready:',dest)
 
 if __name__=='__main__': main()
-

@@ -24,7 +24,7 @@ def fit(x, duration):
     # Correct the few milliseconds of atempo rounding with a tiny linear resample.
     return np.interp(np.linspace(0,len(samples)-1,round(duration*SR)),np.arange(len(samples)),samples)
 
-def effects(length, pace, preset='editorial'):
+def effects(length, pace):
     # Non-musical transients only. The opening impact and spring follow the spin.
     out=np.zeros(length)
     rng=np.random.default_rng(17)
@@ -34,20 +34,13 @@ def effects(length, pace, preset='editorial'):
         out[start:start+n]+=x[:n]
     t=np.arange(int(SR*.27))/SR
     put(0,.21*np.sin(2*np.pi*(48*t+2.6*(1-np.exp(-50*t))))*np.exp(-19*t))
-    whooshes={'editorial':[(125,.54,.085),(189,.30,.035),(335,.78,.072)],
-              'orbit':[(132,.55,.068),(318,.55,.068)],
-              'cutout':[(143,.3,.075),(332,.3,.075)]}
-    for f,length_s,gain in whooshes[preset]:
+    for f,length_s,gain in [(125,.54,.085),(189,.30,.035),(335,.78,.072)]:
         t=np.arange(round(SR*length_s/pace))/SR
         wind=np.convolve(rng.normal(size=len(t)),np.ones(32)/np.sqrt(32),'same')
         put(f,gain*wind*np.sin(np.pi*t/t[-1])**4)
     t=np.arange(round(SR*.43))/SR
     freq=330+300*np.sin(2*np.pi*5*t-1.2)*np.exp(-7*t)+260*np.exp(-16*t)
-    if preset=='cutout':
-        for f in (14,28,43,164,193,222,353,382,411):
-            t=np.arange(int(SR*.055))/SR
-            put(f,.155*rng.normal(size=len(t))*np.exp(-135*t))
-    if preset=='editorial':put(161,.125*np.sin(np.cumsum(freq)*2*np.pi/SR)*np.exp(-11*t)*(1-np.exp(-500*t)))
+    put(161,.125*np.sin(np.cumsum(freq)*2*np.pi/SR)*np.exp(-11*t)*(1-np.exp(-500*t)))
     return out
 
 def synth(job, style, dest, frames, cache):
@@ -82,8 +75,7 @@ def synth(job, style, dest, frames, cache):
         mix[start:start+len(x)]=x
     write_wav(dest.with_suffix('.voice.wav'),np.tanh(mix))
     temp=cache/(dest.stem+'-premix.wav')
-    write_wav(temp,np.tanh(mix+effects(len(mix),rate,job.get('preset','editorial'))*style['fx']))
+    write_wav(temp,np.tanh(mix+effects(len(mix),rate)*style['fx']))
     subprocess.run([FF,'-loglevel','error','-y','-i',str(temp),'-af',
         f'pan=stereo|c0=c0|c1=c0,loudnorm=I=-14.3:TP=-1.6:LRA=6,aresample=48000,apad,atrim=end_sample={frames*800}',
         str(dest.with_suffix('.mix.wav'))],check=True)
-
